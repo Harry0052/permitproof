@@ -1,0 +1,32 @@
+:root{font-family:system-ui,sans-serif;color:#102c2c;background:#f3f8f6;line-height:1.55}
+*{box-sizing:border-box}
+body{margin:0}
+.frame{width:min(69rem,100% - 2rem);margin-inline:auto}
+header{border-bottom:1px solid #cbdad4;background:white}
+.nav{min-height:4.6rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav strong{font-size:1.36rem}.nav strong span{color:#146b55}
+a{color:#075b49;text-underline-offset:.2em}
+.skip{left:1rem;top:1rem;position:absolute;transform:translateY(-200%);background:white;padding:.75rem;z-index:2}.skip:focus{transform:none}
+.hero{padding:3rem 0 2rem}
+.eyebrow{font-size:.84rem;font-weight:760;letter-spacing:.11em;color:#075b49}
+h1{font-size:clamp(2.4rem,7vw,5.15rem);line-height:.97;letter-spacing:-.07em;margin:.6rem 0 1rem}
+.intro{font-size:1.13rem;max-width:37rem}
+.notice{background:#deefe6;padding:.65rem 1rem;border-left:4px solid #1b715c;max-width:max-content}
+.work{display:grid;grid-template-columns:minmax(16rem,1fr) minmax(0,1.38fr);gap:1rem}
+.panel{background:#fff;border:1px solid #cbdad4;padding:clamp(1rem,3vw,1.8rem);border-radius:1rem}
+h2{font-size:1.53rem;line-height:1.15;margin:.1rem 0 1rem}h3{line-height:1.2}
+.scope{margin-bottom:1.2rem}
+label{display:block;margin:1rem 0 .35rem;font-weight:690}
+input,select{width:100%;border:1px solid #7b9189;border-radius:.5rem;color:#102c2c;background:white;font:inherit;padding:.62rem}
+small{display:block;color:#34524d;font-size:.86rem;margin-top:.4rem}
+.examples{display:flex;flex-wrap:wrap;gap:.5rem;margin:.65rem 0}
+button{cursor:pointer;border-radius:.5rem;font:inherit;color:#103c31;background:#edf6f0;border:1px solid #8ba99e;padding:.45rem .6rem}
+.primary{background:#0b604e;color:white;border-color:#0b604e;margin:1.15rem 0 .45rem;width:100%;font-weight:720}
+button:disabled{opacity:.67;cursor:progress}
+:focus-visible{outline:3px solid #8e4a00;outline-offset:3px}
+.results p{overflow-wrap:anywhere}
+.result-label{font-weight:720;color:#075b49}
+ol{padding-left:1.45rem} li{padding-left:.18rem;margin:.55rem 0}
+footer{padding:1rem 0;font-size:.9rem}
+@media(max-width:44rem){.work{grid-template-columns:1fr}.hero{padding-top:2rem}}
+@media print{header,.hero,#lookup,footer{display:none}.work{display:block}.panel{border:0}}
