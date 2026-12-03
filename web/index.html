@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prepare a source-linked Seattle zoning checklist before you sign a retail or office lease.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://services.arcgis.com; object-src 'none'; base-uri 'none'">
+<title>PermitProof · Seattle pre-lease checklist</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#lookup">Skip to parcel lookup</a>
+<header><div class="frame nav"><strong>PermitProof<span>.</span></strong><a href="https://github.com/Harry0052/permitproof">Source on GitHub</a></div></header>
+<main class="frame">
+<section class="hero">
+<p class="eyebrow">SEATTLE, WA / PRE-LEASE RESEARCH</p>
+<h1>Check the parcel<br>before you sign.</h1>
+<p class="intro">Find a source-linked zoning checklist for a general retail or office use. Know what the published table says and what Seattle still needs to confirm.</p>
+<p class="notice"><strong>Planning tool only.</strong> Never a permit approval, zoning determination, or legal advice.</p>
+</section>
+<div class="work">
+<section id="lookup" class="panel">
+<h2>Build your checklist</h2>
+<p class="scope">Coverage: general retail and office in NC2 and C1 base districts.</p>
+<form id="lookup-form">
+<label for="pin">Confirmed parcel ID</label>
+<input id="pin" name="pin" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required autocomplete="off" aria-describedby="pin-hint">
+<small id="pin-hint">Enter the 10-digit King County PIN, not a street address.</small>
+<div class="examples" aria-label="Public example parcels">
+<button type="button" data-pin="9122000255" data-use="retail">Try NC2 retail</button>
+<button type="button" data-pin="1498303170" data-use="office">Try C1 office</button>
+</div>
+<label for="use">Proposed use</label>
+<select id="use" name="use"><option value="retail">General retail sales</option><option value="office">General office</option></select>
+<label for="prior">Prior use evidence</label>
+<select id="prior" name="prior"><option value="unknown">No record yet</option><option value="reported">Landlord or occupant report</option><option value="record">I have a City record</option></select>
+<button class="primary" id="submit">Check parcel</button>
+<small>The parcel ID is sent directly to the City’s public GIS service. This demo does not store it.</small>
+</form>
+</section>
+<section class="panel results" aria-labelledby="result-title">
+<h2 id="result-title" tabindex="-1">Parcel checklist</h2>
+<p id="status" role="status"></p>
+<div id="result"><p>Enter a confirmed parcel or try one of the examples. Results include the source, base zoning table cell, and questions to take to SDCI.</p></div>
+</section>
+</div>
+</main>
+<footer class="frame"><p>City data: Seattle Office of Planning and Community Development and King County Assessor. <a href="https://www.seattle.gov/construction-and-inspections/resources/research-a-project">Research a Seattle property</a>.</p></footer>
+</body>
+</html>
