@@ -1,0 +1,12 @@
+# Data sources
+
+| Public source | Scope and reuse |
+|---|---|
+| [Seattle OPCD PARCEL_GEO](https://services.arcgis.com/ZOyb2t4B0UYuYNYH/ArcGIS/rest/services/PARCEL_GEO/FeatureServer), layer 0 | City of Seattle, Office of Planning and Community Development; parcel PINs originate with King County Assessor. Public GIS planning data; the endpoint does not declare a blanket OSI or Creative Commons license. The demo requests only a confirmed PIN, base and full zoning designations, and MIO/landmark flags, directly from the official endpoint. No ownership, residential addresses, geometry or full dataset are republished. GIS is not the official land use map, and a tax parcel may not be a permit site. |
+| [SMC §23.47A.004, Table A](https://library.municode.com/wa/seattle/codes/municipal_code?nodeId=TIT23LAUSCO_SUBTITLE_IIILAUSRE_CH23.47ACO_23.47A.004PEPRUS) | City of Seattle enacted code. The browser contains the four relevant table cell codes and original paraphrases, not the proprietary publisher compilation. |
+| [Signed Ordinance 127376, §48](https://seattle.legistar.com/LegislationDetail.aspx?GUID=BE94A92B-AE2B-4714-B644-1DEFBE30E86B&ID=7423062) and [Seattle OPCD legislation summary](https://www.seattle.gov/planning-and-community-development/comprehensive-plan) | Primary ordinance and agency statement for the January 21, 2026 effective date. The ordinance amended Table A and confirms office footnote 9; it does not reproduce every unchanged cell. |
+| [SDCI property research](https://www.seattle.gov/construction-and-inspections/resources/research-a-project) | Official entry point for site overlays, approved permit records and legally established use. No records are inferred from assessor land-use labels. |
+
+The browser demo is current-only. A live GIS lookup cannot establish historic parcel zoning. The existing CLI's synthetic registry is an explicitly labeled software-test mode and is not bundled or relied on by the public demo.
+
+Run `node scripts/fetch_data.mjs` from the repo root to retrieve the two public commercial test PINs, or append other confirmed ten-digit PINs. Outputs under `out/public-gis/` include query URL, retrieval time, upstream edit stamp, selected public facts and SHA-256. Tests use three compact snapshots of commercial parcel zoning, including a split-designation parcel; see [fixtures and digests](../tests/public-gis/). Result generation stops on stale or incomplete GIS data instead of backfilling it.
