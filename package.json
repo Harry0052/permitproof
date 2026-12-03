@@ -29,7 +29,9 @@
     "test": "npm run build && vitest run",
     "demo": "npm run build && node --disable-warning=ExperimentalWarning dist/cli.js demo",
     "validate:valid": "npm run build && node --disable-warning=ExperimentalWarning dist/cli.js validate --input fixtures/applications/valid-documented-retail.json",
-    "validate:invalid": "npm run build && node --disable-warning=ExperimentalWarning dist/cli.js validate --input fixtures/applications/invalid-malformed.json"
+    "validate:invalid": "npm run build && node --disable-warning=ExperimentalWarning dist/cli.js validate --input fixtures/applications/invalid-malformed.json",
+    "demo:web": "python3 -m http.server --bind 127.0.0.1 --directory web 8080",
+    "test:web": "node --test --experimental-test-coverage tests/web.test.mjs"
   },
   "dependencies": {
     "yaml": "2.9.1"
