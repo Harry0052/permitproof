@@ -1,0 +1,26 @@
+{
+  "pin": "9122000255",
+  "retrievedAt": "2026-12-03T17:36:27.063Z",
+  "query": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/ArcGIS/rest/services/PARCEL_GEO/FeatureServer/0/query?where=PIN%3D%279122000255%27&outFields=PIN%2CBASE_ZONE%2CZONING%2CMIO_NAME%2CLANDMARK&returnGeometry=false&f=json",
+  "metadata": {
+    "editingInfo": {
+      "lastEditDate": 1793658957164,
+      "schemaLastEditDate": 1793658957164,
+      "dataLastEditDate": 1793658957164
+    }
+  },
+  "data": {
+    "exceededTransferLimit": false,
+    "features": [
+      {
+        "attributes": {
+          "PIN": "9122000255",
+          "BASE_ZONE": "NC2-55",
+          "ZONING": "NC2-55 (M)",
+          "MIO_NAME": null,
+          "LANDMARK": null
+        }
+      }
+    ]
+  }
+}
