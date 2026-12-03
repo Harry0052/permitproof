@@ -1,5 +1,9 @@
 # PermitProof
 
+[![Live demo](https://img.shields.io/badge/demo-live-096854)](https://permitproof-seattle.harrymalhi.chatgpt.site/) [![CI](https://github.com/Harry0052/permitproof/actions/workflows/ci.yml/badge.svg)](https://github.com/Harry0052/permitproof/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+**[Open the public Seattle checklist](https://permitproof-seattle.harrymalhi.chatgpt.site/)**. Try an NC2 retail or C1 office case on real Seattle OPCD parcel data. No sign-in or install required.
+
 Source-linked Seattle pre-lease zoning and permit checklists for a narrow sample.
 
 PermitProof helps a retailer or office tenant look at one confirmed Seattle parcel and one proposed use before a lease conversation. It shows the reviewed use-table cell, how the prior-use evidence changes the checklist, and the questions that still need city confirmation.
@@ -11,10 +15,11 @@ PermitProof helps a retailer or office tenant look at one confirmed Seattle parc
 - Municipality: Seattle.
 - Uses: general retail sales (SMC 23.47A.004 Table A row C.10.a) and general office (row C.8).
 - Districts: Neighborhood Commercial 2 (`NC2`) and Commercial 1 (`C1`).
-- Parcels: synthetic ids that start with `SYN-`. Real addresses and real parcel numbers are rejected.
+- Web demo: confirmed 10-digit King County parcel IDs, direct public City GIS lookup, no address matching or user data storage.
+- Offline CLI: existing deliberately synthetic `SYN-` fixtures only. They are not served or used in the public web demo.
 - Out of scope: overlay interpretation, conditional-use advice, special permits, and filing an application.
 
-There is no separate hardware, model, or live-city demo. The supported demo is the local fixture below.
+From a clean clone, run `npm run demo:web` (Python 3; no dependency installation), then open [localhost:8080](http://127.0.0.1:8080). The browser lookup needs internet access to the official GIS service. For architecture, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Prerequisites
 
@@ -31,7 +36,7 @@ From a clean checkout:
 npm ci
 ```
 
-## Demo
+## Offline CLI fixture demo
 
 ```bash
 npm run demo
@@ -78,7 +83,18 @@ Exit codes: `0` finished, `2` input or registry rejected, `1` unexpected failure
 
 Parcel rows are synthetic. Rule cells are short codes and paraphrases from a 2026-11-23 reading of Seattle Municipal Code Supplement No. 44. The Municode compilation is not copied. The City GIS layer is not copied. The window before 2026-01-21 repeats the current cell and says that the older edition was not independently transcribed. Checksums, rights, and the retrieval note are in `fixtures/manifest.json`.
 
-Refresh the municipal code and use an authoritative parcel source before any real pre-lease conversation. Confirm the Ordinance 127376 effective date with the City Clerk. The fixture uses 2026-01-21 because that is the date secondary summaries give after the December 22, 2025 mayoral signature. This repository did not read the ordinance body's effective-date clause.
+For actual planning, verify the parcel, tenant space and applicable provisions with SDCI. The browser demo links the January 21, 2026 Ordinance 127376 effective date to Seattle OPCD; this is not evidence about historical parcel zoning. See [data sources, retrieval script and fixture hashes](docs/data-sources.md).
+
+## Verify
+
+Run `npm run test:web` for real-data cases and coverage, or `npm test` for the existing offline CLI suite after installing its lockfile dependencies.
+
+## Deployment
+The public demo is already hosted on ChatGPT Sites. To publish the same static files on GitHub Pages, set Pages → Build and deployment → Source to GitHub Actions, then merge the Pages workflow through the usual review process. The workflow uploads only `web/`; it does not publish offline CLI fixtures.
+
+## Roadmap
+
+Add authoritative overlay and occupancy evidence only where the City source reliably covers them. Extend district coverage one independently reviewed table row at a time.
 
 ## License
 
