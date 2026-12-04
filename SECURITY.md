@@ -1,6 +1,8 @@
 # Security
 
-PermitProof keeps its rule data in the repository and does not send an application to a network service. Reports are written only under the `--out` directory you name, and that directory must stay inside the working tree.
+The offline CLI keeps its rule data in the repository and does not send an application to a network service. Reports are written only under the `--out` directory you name, and that directory must stay inside the working tree.
+
+The public demo is different. A live check sends the ten-digit PIN to Seattle's public OPCD FeatureServer. It does not send a name, an address, or the prior-use note. If that request fails, the page uses a pinned snapshot for five published PINs or stops. The snapshot is a static file. The demo has no account and no server-side store.
 
 ## Reporting a vulnerability
 
@@ -10,4 +12,6 @@ There is no private email address for reports.
 
 ## Supported use
 
-The supported input is the synthetic fixture described in the README. Do not point the tool at a file of real customer addresses. The sample rejects parcel ids that do not start with `SYN-` and rejects free text that does not contain the word `SYNTHETIC`.
+The CLI accepts the synthetic fixtures described in the README. Do not point it at a file of customer addresses. Those fixtures reject parcel ids that do not start with `SYN-`.
+
+The web demo accepts a ten-digit PIN and sends it only to the City endpoint named in `web/checklist.mjs`. Do not add a proxy, an analytics call, or a store for submitted PINs.

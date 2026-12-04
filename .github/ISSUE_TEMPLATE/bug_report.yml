@@ -1,0 +1,24 @@
+name: Bug report
+description: A wrong checklist result, a broken demo, or a docs mismatch.
+title: "[bug] "
+labels: []
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the PIN only if it is already one of the published examples. Do not paste a street address or an owner name.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit or demo URL
+    validations:
+      required: true

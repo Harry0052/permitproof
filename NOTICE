@@ -2,7 +2,9 @@
 
 PermitProof is MIT licensed. See `LICENSE`.
 
-The checklist does not copy the Municode compilation of the Seattle Municipal Code. Rule rows store short table-cell codes, section locators, and paraphrases of the published key, with the source URL and the date they were read (2026-11-23). Seattle's municipal code is public law. The City GIS zoning extract was not included. Parcel rows are synthetic.
+The checklist does not copy the Municode compilation of the Seattle Municipal Code. Rule rows store short table-cell codes, section locators, and paraphrases of the published key, with the source URL and the date they were read (2026-11-23). Seattle's municipal code is public law.
+
+The public demo includes a 4 December 2026 extract of `PIN` and `BASE_ZONE` for rows whose base zone starts with NC2, plus seven feature rows for five PINs. Geometry, addresses, ownership, and valuation are not included. The City service does not declare an OSI licence; see `docs/data-sources.md`. CLI parcel rows remain synthetic.
 
 ## Third-party packages
 

@@ -1,7 +1,7 @@
 {
   "name": "permitproof",
   "version": "0.1.0",
-  "description": "Source-linked Seattle pre-lease zoning and permit checklists for a narrow synthetic sample.",
+  "description": "Source-linked Seattle pre-lease checklists. The public demo reads Seattle OPCD parcel data; the CLI remains a synthetic offline mode.",
   "license": "MIT",
   "type": "module",
   "engines": {
