@@ -32,7 +32,7 @@ jobs:
           test -f web/snapshot.json
           test -f web/nc2-family.json
           ! grep -E '(src|href)="/' web/index.html
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web
