@@ -1,0 +1,35 @@
+{
+  "pin": "2829600111",
+  "retrievedAt": "2026-12-03T17:36:27.446Z",
+  "query": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/ArcGIS/rest/services/PARCEL_GEO/FeatureServer/0/query?where=PIN%3D%272829600111%27&outFields=PIN%2CBASE_ZONE%2CZONING%2CMIO_NAME%2CLANDMARK&returnGeometry=false&f=json",
+  "metadata": {
+    "editingInfo": {
+      "lastEditDate": 1793658957164,
+      "schemaLastEditDate": 1793658957164,
+      "dataLastEditDate": 1793658957164
+    }
+  },
+  "data": {
+    "exceededTransferLimit": false,
+    "features": [
+      {
+        "attributes": {
+          "PIN": "2829600111",
+          "BASE_ZONE": "C1-75",
+          "ZONING": "C1-75 (M)",
+          "MIO_NAME": null,
+          "LANDMARK": null
+        }
+      },
+      {
+        "attributes": {
+          "PIN": "2829600111",
+          "BASE_ZONE": "C1-95",
+          "ZONING": "C1-95 (M)",
+          "MIO_NAME": null,
+          "LANDMARK": null
+        }
+      }
+    ]
+  }
+}

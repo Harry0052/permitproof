@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A source-linked Seattle checklist for one confirmed parcel. Seventy-one parcel IDs are mapped as both NC2 and pedestrian NC2P.">
+<meta name="theme-color" content="#1f4d3a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://services.arcgis.com; object-src 'none'; base-uri 'none'">
+<link rel="canonical" href="https://harry0052.github.io/permitproof/">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<title>PermitProof · Seattle pre-lease checklist</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#lookup">Skip to parcel lookup</a>
+<header>
+<div class="frame nav">
+<a class="brand" href="./">PermitProof</a>
+<nav aria-label="Page">
+<a href="#method">Method</a>
+<a href="https://github.com/Harry0052/permitproof">Source</a>
+</nav>
+</div>
+</header>
+<main class="frame">
+<section class="hero">
+<p class="eyebrow">Seattle · pre-lease checklist</p>
+<h1>One parcel ID can be two base zones.</h1>
+<div class="finding">
+<p class="finding-stat"><strong id="finding-count">71</strong> <span id="finding-headline">ten-digit parcel IDs are mapped as both plain NC2 and pedestrian NC2P.</span></p>
+<p class="finding-support" id="finding-support">2,589 of 5,878 map rows (44.0%) use the NC2P code.</p>
+<p class="finding-source" id="finding-source">Source: Seattle OPCD PARCEL_GEO, retrieved 4 December 2026. All 5,878 rows whose base zone starts with NC2. 1,440 rows have an empty PIN and 11 use a non-numeric placeholder; neither is counted in the 71. Layer data last edited 2 November 2026.</p>
+<p class="finding-note" id="finding-note">The count is shipped with this page and recomputed in the browser from the pinned extract.</p>
+</div>
+<p class="intro">Enter one confirmed King County PIN. PermitProof reads the City’s public parcel layer, then shows the reviewed NC2 or C1 table cell for general retail or office — or a named reason it will not.</p>
+<p class="notice"><strong>Planning tool only.</strong> Never a permit approval, zoning determination, or legal advice.</p>
+</section>
+<div class="work">
+<section id="lookup" class="panel">
+<h2>Build a checklist</h2>
+<p class="scope">Coverage is general retail and general office where the base zone is plain NC2 or C1. Pedestrian NC2P and C1P stop for SDCI. Five real parcels also resolve from a pinned snapshot if the City service is down.</p>
+<form id="lookup-form">
+<label for="pin">Confirmed parcel ID</label>
+<input id="pin" name="pin" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required autocomplete="off" spellcheck="false" aria-describedby="pin-hint">
+<small id="pin-hint">Ten digits, including leading zeroes. Street addresses are not accepted.</small>
+<div class="examples" aria-label="Reviewed public parcels">
+<button type="button" data-pin="9122000255" data-use="retail">NC2 retail</button>
+<button type="button" data-pin="1498303170" data-use="office">C1 office</button>
+<button type="button" data-pin="0065000005" data-use="retail">NC2P pedestrian</button>
+<button type="button" data-pin="0510000735" data-use="retail">NC2 and NC2P</button>
+<button type="button" data-pin="2829600111" data-use="office">Two C1 heights</button>
+</div>
+<label for="use">Proposed use</label>
+<select id="use" name="use">
+<option value="retail">General retail sales</option>
+<option value="office">General office</option>
+</select>
+<label for="prior">Prior use evidence</label>
+<select id="prior" name="prior">
+<option value="unknown">No record yet</option>
+<option value="reported">Landlord or occupant report</option>
+<option value="record">I have a City record</option>
+</select>
+<button class="primary" id="submit" type="submit">Check parcel</button>
+<small>A live check sends only the PIN to Seattle’s public GIS service. This page does not store it. If that service does not answer, the five buttons above use the pinned snapshot and say so.</small>
+</form>
+</section>
+<section class="panel results" aria-labelledby="result-title">
+<h2 id="result-title" tabindex="-1">Parcel checklist</h2>
+<p id="status" role="status">Choose a reviewed parcel, or enter a PIN.</p>
+<div id="result">
+<p>Results name the source, the base-zone table cell, or the reason no cell was selected. A snapshot result is labeled as a snapshot.</p>
+</div>
+</section>
+</div>
+<section id="method" class="method">
+<h2>How the number was counted</h2>
+<p>On 4 December 2026 the public <a href="https://services.arcgis.com/ZOyb2t4B0UYuYNYH/ArcGIS/rest/services/PARCEL_GEO/FeatureServer/0">OPCD PARCEL_GEO</a> layer had 238,630 feature rows and 189,302 distinct PIN values. The City describes the layer as polygon intersections, so one tax PIN can be more than one row. This page does not treat that as 189,302 zoning conflicts.</p>
+<p>Every row whose base zone starts with NC2 was saved, without geometry or addresses: 5,878 rows. 2,589 are NC2P. Grouping the numeric ten-digit PINs shows 71 that have at least one plain NC2 row and one NC2P row. PIN 0510000735 is one of them: <span class="mono">NC2-55 (M)</span> and <span class="mono">NC2P-55 (M)</span>.</p>
+<p>The browser recomputes the 71 from <span class="mono">nc2-family.json</span>. The checklist itself calls the live service first. A timeout, network failure, HTTP error, or service error falls back only when that exact PIN is one of five complete parcel snapshots. Any other outage stops with no district inferred.</p>
+</section>
+</main>
+<footer class="frame">
+<p>Parcel attributes: City of Seattle, Office of Planning and Community Development, and King County Assessor PINs. The service declares no OSI or Creative Commons licence. Code: MIT. <a href="https://www.seattle.gov/construction-and-inspections/resources/research-a-project">Research a Seattle property</a>.</p>
+</footer>
+</body>
+</html>
